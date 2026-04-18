@@ -215,8 +215,6 @@ graph TB
 
 ## 🔄 Logical Flow Diagram
 
-![Logical Flow](logical_flow_diagram.png)
-
 ### Process Flow
 
 ```mermaid
@@ -337,13 +335,11 @@ In case of a medical emergency, call your local emergency number immediately.
 ## 👨‍💻 Developer
 
 **Parth B. Mistry**  
-AI/ML Engineer | Healthcare Tech Enthusiast
+Healthcare Tech Enthusiast
 
 **Connect:**
 - 📧 Email: [Your Email]
 - 💼 LinkedIn: [Your LinkedIn]
-- 🐙 GitHub: [Your GitHub]
-- 🌐 Portfolio: [Your Website]
 
 ---
 
@@ -358,23 +354,13 @@ This project is for educational purposes.
 
 ---
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - **Meta AI** - For Llama 4 Scout multimodal model
 - **Groq** - For fast AI inference
 - **ElevenLabs** - For premium voice synthesis
 - **Gradio Team** - For the amazing UI framework
 
----
 
-**⭐ If you found this helpful, please star the repository!**
-
-**🐛 Found a bug? Create an issue!**
-
-**💡 Have a suggestion? Open a pull request!**
-
----
-
-*Last Updated: December 14, 2024*  
-*Version: 2.0*  
+*Last Updated: December 14, 2024*    
 *Status: Production-Ready ✅*
