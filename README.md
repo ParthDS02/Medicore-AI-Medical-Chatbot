@@ -7,6 +7,23 @@
 
 ---
 
+## 📸 App Interface
+![Medical Chatbot Main UI](Main.png)
+
+---
+
+## 🏗️ Architecture Diagram
+
+![Architecture Diagram](Architecture%20Diagram%20(2).png)
+
+---
+
+## 🔄 Logical Flow Diagram
+
+![Logical Flow](Logical%20Flow%20Diagram%20(3).png)
+
+---
+
 ## 📋 Project Title
 
 **Medicore AI - Multimodal Medical Chatbot with Vision and Voice**
@@ -157,113 +174,6 @@ Consultation logged to CSV
 - 🌍 **Rural Health**: Bridge doctor shortage gaps
 - 📱 **Health Apps**: Integration into existing platforms
 
----
-
-## 🏗️ Architecture Diagram
-
-![Architecture Diagram](architecture_diagram.png)
-
-### System Components
-
-```mermaid
-graph TB
-    subgraph "User Interface Layer"
-        UI[Gradio Web Interface]
-        MIC[🎤 Microphone Input]
-        IMG[📸 Image Upload]
-    end
-    
-    subgraph "Processing Layer"
-        STT[Speech-to-Text<br/>Groq Whisper]
-        ENC[Image Encoder<br/>Base64]
-        AI[Vision AI<br/>Llama 4 Scout]
-        TTS[Text-to-Speech<br/>ElevenLabs/gTTS]
-    end
-    
-    subgraph "External APIs"
-        GROQ[Groq API<br/>AI Inference]
-        ELEVEN[ElevenLabs API<br/>Premium Voice]
-    end
-    
-    subgraph "Storage Layer"
-        CSV[📊 CSV Logs<br/>consultations_*.csv]
-        AUDIO[🔊 Audio Files<br/>final.mp3]
-        LOGS[📝 App Logs<br/>medicore_ai_*.log]
-    end
-    
-    UI --> MIC
-    UI --> IMG
-    MIC --> STT
-    IMG --> ENC
-    STT --> AI
-    ENC --> AI
-    STT -.-> GROQ
-    AI -.-> GROQ
-    AI --> TTS
-    TTS -.-> ELEVEN
-    TTS --> AUDIO
-    UI --> CSV
-    UI --> LOGS
-    
-    style UI fill:#4A90E2,color:#fff
-    style AI fill:#E74C3C,color:#fff
-    style GROQ fill:#2ECC71,color:#fff
-    style CSV fill:#F39C12,color:#fff
-```
-
----
-
-## 🔄 Logical Flow Diagram
-
-### Process Flow
-
-```mermaid
-flowchart TD
-    START([👤 Patient Starts]) --> REC[🎤 Record Voice Question]
-    REC --> UPLOAD[📸 Upload Medical Image]
-    UPLOAD --> CHECK{Both Inputs<br/>Present?}
-    
-    CHECK -->|No| ERROR1[❌ Show Error:<br/>Missing Input]
-    ERROR1 --> END1([End])
-    
-    CHECK -->|Yes| STT[🗣️ Transcribe Speech<br/>Groq Whisper]
-    STT --> VALID1{Transcription<br/>Success?}
-    
-    VALID1 -->|No| ERROR2[❌ Speech Error]
-    ERROR2 --> END1
-    
-    VALID1 -->|Yes| ENCODE[🔄 Encode Image<br/>to Base64]
-    ENCODE --> VALID2{Encoding<br/>Success?}
-    
-    VALID2 -->|No| ERROR3[❌ Image Error]
-    ERROR3 --> END1
-    
-    VALID2 -->|Yes| ANALYZE[🤖 AI Analysis<br/>Llama 4 Scout]
-    ANALYZE --> RETRY{Success?}
-    
-    RETRY -->|Failed| RETRY_CHECK{Retries<br/>Left?}
-    RETRY_CHECK -->|Yes| WAIT[⏱️ Wait & Retry<br/>Exponential Backoff]
-    WAIT --> ANALYZE
-    
-    RETRY_CHECK -->|No| ERROR4[❌ AI Error]
-    ERROR4 --> END1
-    
-    RETRY -->|Success| DIAGNOSIS[📋 Get Diagnosis]
-    DIAGNOSIS --> TTS[🔊 Generate Voice<br/>ElevenLabs/gTTS]
-    TTS --> PLAY[▶️ Play Audio Response]
-    PLAY --> LOG[📊 Log to CSV<br/>Save All Data]
-    LOG --> DISPLAY[✅ Display Results<br/>Text + Audio]
-    DISPLAY --> END2([✨ Consultation Complete])
-    
-    style START fill:#4A90E2,color:#fff
-    style ANALYZE fill:#E74C3C,color:#fff
-    style DIAGNOSIS fill:#2ECC71,color:#fff
-    style LOG fill:#F39C12,color:#fff
-    style END2 fill:#9B59B6,color:#fff
-```
-
----
-
 ## 🚀 Live Demo
 
 **Local Deployment:**
@@ -335,11 +245,13 @@ In case of a medical emergency, call your local emergency number immediately.
 ## 👨‍💻 Developer
 
 **Parth B. Mistry**  
-Healthcare Tech Enthusiast
+AI/ML Engineer | Healthcare Tech Enthusiast
 
 **Connect:**
 - 📧 Email: [Your Email]
 - 💼 LinkedIn: [Your LinkedIn]
+- 🐙 GitHub: [Your GitHub]
+- 🌐 Portfolio: [Your Website]
 
 ---
 
@@ -354,13 +266,23 @@ This project is for educational purposes.
 
 ---
 
-## Acknowledgments
+## 🙏 Acknowledgments
 
 - **Meta AI** - For Llama 4 Scout multimodal model
 - **Groq** - For fast AI inference
 - **ElevenLabs** - For premium voice synthesis
 - **Gradio Team** - For the amazing UI framework
 
+---
 
-*Last Updated: December 14, 2024*    
+**⭐ If you found this helpful, please star the repository!**
+
+**🐛 Found a bug? Create an issue!**
+
+**💡 Have a suggestion? Open a pull request!**
+
+---
+
+*Last Updated: December 14, 2024*  
+*Version: 2.0*  
 *Status: Production-Ready ✅*
