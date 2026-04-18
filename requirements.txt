@@ -1,0 +1,8 @@
+gradio
+python-dotenv
+groq
+elevenlabs
+SpeechRecognition
+pydub
+gTTS
+pytest
